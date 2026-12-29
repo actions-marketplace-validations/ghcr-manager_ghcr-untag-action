@@ -9,14 +9,14 @@
   },
   "scripts": {
     "build": "rm -rf dist .bundle-tmp && tsc --project tsconfig.json --outDir .bundle-tmp && ncc build .bundle-tmp/index.js -o dist --license licenses.txt && rm -rf .bundle-tmp",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "prettier --write . --config .github/linters/.prettierrc.json --ignore-path .github/linters/.prettierignore",
+    "format:check": "prettier --check . --ignore-path .github/linters/.prettierignore",
     "lint": "npm run check:file-names && npm run check:test-mapping && npm run typecheck && npm run lint:ts && npm run lint:yaml && npm run lint:markdown && npm run format:check",
     "check:file-names": "node tools/tests/check-src-file-names.mjs",
     "check:test-mapping": "node tools/tests/check-test-mapping.mjs",
     "lint:ts": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
     "lint:yaml": "eslint \".github/**/*.yml\" \"*.yml\"",
-    "lint:markdown": "markdownlint-cli2",
+    "lint:markdown": "markdownlint-cli2 --config .github/linters/.markdownlint-cli2.jsonc",
     "typecheck": "tsc --noEmit --project tsconfig.test.json",
     "test": "node --import tsx --test",
     "coverage": "c8 --src src --reporter=text --reporter=text-summary node --import tsx --test"
@@ -26,17 +26,22 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/node": "^24.13.3",
+    "@types/node": "^24.19.4",
     "@vercel/ncc": "^0.45.0",
     "c8": "^12.0.0",
-    "eslint": "^10.8.1",
-    "eslint-plugin-yml": "^3.8.1",
-    "globals": "^17.11.0",
-    "markdownlint-cli2": "^0.23.2",
-    "prettier": "^3.9.6",
-    "tsx": "^4.23.12",
+    "eslint": "^10.16.0",
+    "eslint-plugin-yml": "^3.10.1",
+    "globals": "^17.15.0",
+    "markdownlint-cli2": "^0.24.2",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.67.0",
-    "yaml": "^2.9.0"
+    "typescript-eslint": "^8.75.0",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "glob": "^15.0.0",
+    "katex": "^0.19.0",
+    "minimatch": "^11.0.5"
   }
 }

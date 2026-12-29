@@ -7,7 +7,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
-## [v1.0.9] - 2026-08-07
+## [v1.0.11] - 2026-12-11
+
+### Changed
+
+- Updated npm development toolchain dependencies and GitHub Actions used by the workflows.
+
+### Fixed
+
+- Updated the development dependencies `cross-spawn` to 7.1.2 and `minimatch` to 11.0.12 to address security
+  vulnerabilities.
+
+## [v1.0.10] - 2026-11-23
+
+### Added
+
+- Added a "Required Status Checks" CI job for the repository ruleset.
+
+### Changed
+
+- Consolidated linter configuration under `.github/linters/` and fixed affected paths.
+- Updated npm dependencies and GitHub Actions.
+- Ignore `https://x-access-token`-style URLs in Lychee link checking.
+- Run release, CI, and live-test workflows on Node.js 26.
+
+### Fixed
+
+- Override dev-only transitive dependencies `glob`, `katex`, and `minimatch` with versions that clear known npm audit
+  advisories.
+
+## [v1.0.9] - 2026-10-24
 
 ### Added
 
@@ -17,6 +46,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - Harden GitHub Actions workflow permissions and secret handling for the live test and release jobs.
 - Run workflow linting against a built action bundle while excluding generated `dist/` files from source linters.
+- Refresh the npm build, type-checking, testing, linting, and formatting toolchain dependencies.
+- Refresh pinned GitHub Actions dependencies used by CI, live tests, and release automation.
+- Update dependency lockfile security fixes and repository dependency-management configuration.
 
 ## [v1.0.8] - 2026-08-07
 
